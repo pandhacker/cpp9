@@ -1,4 +1,4 @@
-NAME		=	Span
+NAME		=	btc
 
 CC			=	c++
 FLAG		=	-Wall -Wextra -Werror -std=c++98 

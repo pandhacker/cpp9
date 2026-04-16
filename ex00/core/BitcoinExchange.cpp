@@ -33,11 +33,9 @@ long Btc::getTimestamp(int year, int month, int day){
     if (timestamp.tm_year < 0 || timestamp.tm_year > 9999)
         return (-1);
 
-    
     timestamp.tm_mon = month - 1;
     if (timestamp.tm_mon < 0 || timestamp.tm_mon > 11)
         return (-1);
-
 
     timestamp.tm_mday = day;
     if (day < 1 || day > 31)

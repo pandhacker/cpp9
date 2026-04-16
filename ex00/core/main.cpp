@@ -38,10 +38,5 @@ int main(int argc, char **argv){
     while (std::getline(input, buffer))
         calculator.calculBuffer(buffer);
         
-    // std::map<int ,float> map = calculator.getmap();
-
-    // for (std::map<int, float>::iterator it = map.begin(); it != map.end(); ++it)
-    //     std::cout << it->first << " => " << it->second << std::endl;
-
     return (0);
 }
