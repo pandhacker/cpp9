@@ -1,6 +1,6 @@
 #include <iostream>
 #include <fstream>
-#include "Pmerge.hpp"
+#include "PmergeMe.hpp"
 
 //./Pmerge 11 2 17 0 16 8 6 15 10 3 21 1 18 9 14 19 12 5 4 20 13 7
 
@@ -12,6 +12,14 @@ int main(int argc, char **argv){
         return (0);
     }
 
+    std::cout << "Before: ";
+    for (int i = 1; argv[i]; i++){
+        std::cout << argv[i] << " ";
+    }
+    std::cout << std::endl;
+
+    time_t start = clock();
+
     Pmerge tri;
 
     if (tri.fillVector(argv))
@@ -22,8 +30,7 @@ int main(int argc, char **argv){
         tri.sortVector();
     }
 
-    tri.printVector();
-
+    time_t end = clock();
     if (tri.fillDeque(argv))
         return (1);
 
@@ -32,7 +39,19 @@ int main(int argc, char **argv){
         tri.sortDeque();
     }
 
-    tri.printDeque();
+    time_t end2 = clock();
+
+    if (tri.diff()){
+        std::cout << "Error: Sorting failed." << std::endl;
+        return (1);
+    }
+
+    std::cout << "After: ";
+    tri.printVector();
+
+    std::cout << "Time to process a range of " << tri.vectLength() << " elements with std::vector : " << (end - start) / (double)CLOCKS_PER_SEC << " seconds" << std::endl;
+    std::cout << "Time to process a range of " << tri.deqLength() << " elements with std::deque : " << (end2 - end) / (double)CLOCKS_PER_SEC << " seconds" << std::endl;
+
 
     return (0);
 }

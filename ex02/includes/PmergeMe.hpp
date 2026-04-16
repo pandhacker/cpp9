@@ -1,6 +1,6 @@
-#ifndef BITCOINEXCHANGE_HPP
+#ifndef PMERGME_HPP
 
-# define BITCOINEXCHANGE_HPP
+# define PMERGME_HPP
 
 # include <vector>
 # include <deque>
@@ -32,6 +32,8 @@ class Pmerge{
 
         int     vectLength();
         int     deqLength();
+
+        int     diff();
 };
 
 #endif

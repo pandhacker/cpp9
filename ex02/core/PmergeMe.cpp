@@ -1,4 +1,4 @@
-#include "Pmerge.hpp"
+#include "PmergeMe.hpp"
 #include <iostream>
 #include <sstream>
 #include <cstring> 
@@ -77,6 +77,9 @@ int Pmerge::fillDeque(char **argv){
         _deque.push_back(value);
         ss.clear();
     }
+
+    if (_deque.size() == 2 && _deque[0] > _deque[1])
+        std::swap(_deque[0], _deque[1]);
     return (0);
 }
 
@@ -208,7 +211,6 @@ void Pmerge::sortDeque(){
 }
 
 void Pmerge::printVector(){
-    std::cout << "Vector: ";
     for (size_t i = 0; i < _vector.size(); i++){
         std::cout << _vector[i] << " ";
     }
@@ -216,9 +218,18 @@ void Pmerge::printVector(){
 }
 
 void Pmerge::printDeque(){
-    std::cout << "Deque: ";
     for (size_t i = 0; i < _deque.size(); i++){
         std::cout << _deque[i] << " ";
     }
     std::cout << std::endl;
+}
+
+int Pmerge::diff(){
+    if (_vector.size() != _deque.size())
+        return (1);
+    for (size_t i = 0; i < _vector.size(); i++){
+        if (_vector[i] != _deque[i])
+            return (1);
+    }
+    return (0);
 }

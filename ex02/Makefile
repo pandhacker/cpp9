@@ -1,12 +1,12 @@
-NAME		=	Pmerge
+NAME		=	PmergeMe
 
 CC			=	c++
 FLAG		=	-Wall -Wextra -Werror -std=c++98 
 
 LISTCPP		=	main.cpp \
-				Pmerge.cpp \
+				PmergeMe.cpp \
 
-LISTINCS	=	Pmerge.hpp \
+LISTINCS	=	PmergeMe.hpp \
 
 				
 SRC_DIR		=	./core/
