@@ -4,18 +4,24 @@ CC			=	c++
 FLAG		=	-Wall -Wextra -Werror -std=c++98 
 
 LISTCPP		=	main.cpp \
+				RPN.cpp \
+
+LISTINCS	=	RPN.hpp \
+
 				
 SRC_DIR		=	./core/
 SRC			=	$(addprefix $(SRC_DIR),$(LISTCPP))
 OBJ			=	$(SRC:.cpp=.o)
 DEP         =	$(OBJ:.o=.d)
+INCS_DIR	=	./includes/
+INCS		=	$(addprefix $(INCS_DIR),$(LISTINCS))
 
 %.o : %.cpp
-	$(CC) $(FLAG) -MMD -MP -c $< -o $@
+	$(CC) $(FLAG) -MMD -MP -Iincludes -c $< -o $@
 
 all: $(NAME)
 
-$(NAME): $(OBJ)
+$(NAME): $(OBJ) $(INCS)
 	$(CC) $(OBJ) -o $(NAME) 
 clean:
 	rm -f $(OBJ) $(DEP)
