@@ -10,7 +10,7 @@ Btc::Btc(): _lowerbound(0){
 Btc::Btc(const Btc& copy){
     if (this != &copy){
         _map = copy._map;
-        _lowerbound = _lowerbound;
+        _lowerbound = copy._lowerbound;
     }
 }
 
@@ -20,7 +20,7 @@ Btc::~Btc(){
 Btc& Btc::operator=(const Btc& copy){
     if (this != &copy){
         _map = copy._map;
-        _lowerbound = _lowerbound;
+        _lowerbound = copy._lowerbound;
     }
     return (*this);
 }
@@ -90,7 +90,7 @@ int Btc::parse(std::ifstream& data){
 
         long res = this->getTimestamp(year, month, day);
 
-        if (res == -1 || value < 0 || value > 2147483647)
+        if (res == -1 || value < 0 || value > static_cast<float>(2147483647))
             return (1);
 
         if (_lowerbound == 0)

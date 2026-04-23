@@ -84,7 +84,7 @@ int Pmerge::fillDeque(char **argv){
 }
 
 void Pmerge::sortPairsVector(){
-    if (_pairLength * 2 >= _vector.size()){
+    if (_pairLength * 2 > _vector.size()){
         _pairLength /= 2;
         return;
     }
@@ -96,7 +96,7 @@ void Pmerge::sortPairsVector(){
 }
 
 void Pmerge::sortPairsDeque(){
-    if (_pairLength * 2 >= _deque.size()){
+    if (_pairLength * 2 > _deque.size()){
         _pairLength /= 2;
         return;
     }
